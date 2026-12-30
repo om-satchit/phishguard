@@ -86,7 +86,11 @@ app.delete('/api/history/:id', requireAuth, async (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(PORT, () => {
-  console.log('[phishguard] API listening on http://localhost:' + PORT);
-  console.log('[phishguard] Supabase configured: ' + Boolean(anonClient && adminClient));
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log('[phishguard] API listening on http://localhost:' + PORT);
+    console.log('[phishguard] Supabase configured: ' + Boolean(anonClient && adminClient));
+  });
+}
+
+export default app;
